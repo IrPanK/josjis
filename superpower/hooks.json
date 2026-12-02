@@ -1,0 +1,60 @@
+{
+  "superpower-command-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./scripts/hooks/run.sh guard_command",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "superpower-file-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./scripts/hooks/run.sh guard_files",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "superpower-session-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "sh ./scripts/hooks/run.sh session_context",
+        "timeout": 15
+      }
+    ]
+  },
+  "superpower-verify-gate": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./scripts/hooks/run.sh track_activity",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "sh ./scripts/hooks/run.sh verify_gate",
+        "timeout": 10
+      }
+    ]
+  }
+}
