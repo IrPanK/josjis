@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "superpower",
+  "displayName": "Superpower",
+  "version": "1.0.0",
+  "description": "A disciplined agent harness: safety guards, verify-before-done gate, git context, review/debug/TDD/commit skills and specialist subagents.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run /code-review on my current changes",
+    "Run /init to write an AGENTS.md for this repository",
+    "Run /debug on the failing test and find the root cause"
+  ],
+  "author": {
+    "name": "IrPanK",
+    "url": "https://github.com/IrPanK"
+  },
+  "license": "MIT",
+  "keywords": [
+    "harness",
+    "code-review",
+    "safety",
+    "hooks",
+    "testing",
+    "git",
+    "workflow"
+  ],
+  "homepage": "https://github.com/IrPanK/josjis",
+  "repository": "https://github.com/IrPanK/josjis"
+}
